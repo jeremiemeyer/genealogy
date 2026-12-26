@@ -33,16 +33,23 @@ claude            # et dis-lui : « On commence mon arbre »
 
 L'agent te demande ce que ta famille sait déjà, le note comme des souvenirs à prouver, et te dit quel acte chercher en premier. Tu n'écris pas de JSON à la main.
 
+## Où vont tes données
+
+```
+genealogy/
+├── app/, tools/, docs/…   le moteur, public
+├── example/               une famille inventée, publique : juste pour montrer comment ça marche
+└── tree/                  TA famille, privée : ne fait jamais partie de ce dépôt
+```
+
+- **`tree/` n'existe pas quand tu clones.** `pnpm tree:init` le crée, et tout ce qui concerne ta famille va dedans : personnes, actes, images, courriers.
+- **Git ignore `tree/` ici**, donc un commit ou un push de ce dépôt ne l'emporte pas. Un contrôle avant chaque commit refuse aussi les noms, lieux et cotes de ton arbre qui se retrouveraient dans un autre fichier.
+- **`example/` s'affiche tant que tu n'as pas de `tree/`.** Ensuite, c'est le tien qui s'affiche. Ne mets pas ta famille dans `example/` : ce dossier est public.
+- **Pense à le sauvegarder.** Comme il ne part pas avec le reste, `tree/` n'existe que sur ton ordinateur. C'est un dépôt git à part : tu peux le mettre sur GitHub, mais dans un dépôt **privé**, parce qu'il parle de vraies personnes.
+
+Pour avoir la dernière version du moteur, lance `git pull && pnpm install` à la racine. Ton arbre ne bouge pas.
+
 ## Comment ça marche
-
-```
-genealogy/      ce dépôt, public : l'interface, les outils, la méthode, les skills
-└── tree/       le tien, privé : un dépôt git à part, que celui-ci ignore
-```
-
-`tree/` ne contient que des données. Pour avoir la dernière version de tout le reste, lance `git pull && pnpm install` à la racine. Ton arbre ne bouge pas.
-
-Si tu mets ton arbre sur GitHub, rends **ce** dépôt-là privé : il parle de vraies personnes.
 
 ### Une session de recherche
 

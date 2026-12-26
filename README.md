@@ -33,16 +33,23 @@ claude            # and say: "Let's start my tree"
 
 The agent asks what your family already knows, writes it down as memories to prove, and tells you which record to look for first. You don't write JSON by hand.
 
+## Where your data goes
+
+```
+genealogy/
+├── app/, tools/, docs/…   the engine, public
+├── example/               a made-up family, public: only there to show how it works
+└── tree/                  YOUR family, private: never part of this repository
+```
+
+- **`tree/` doesn't exist when you clone.** `pnpm tree:init` creates it, and everything about your family goes there: people, records, images, letters.
+- **Git ignores `tree/` here**, so a commit or a push of this repository doesn't include it. A check before each commit also refuses names, places and references from your tree that end up in another file.
+- **`example/` is shown until you have a `tree/`.** Then yours is shown instead. Don't put your family in `example/`: that folder is public.
+- **Back it up yourself.** Since it isn't pushed with the rest, `tree/` exists only on your computer. It is a git repository of its own: you can push it to GitHub, but make that repository **private**, because it talks about real people.
+
+To get the latest version of the engine, run `git pull && pnpm install` at the root. Your tree doesn't move.
+
 ## How it works
-
-```
-genealogy/      this repository, public: the app, the tools, the method, the skills
-└── tree/       yours, private: a git repository of its own, which this one ignores
-```
-
-`tree/` holds only data. To get the latest version of everything else, run `git pull && pnpm install` at the root. Your tree doesn't move.
-
-If you put your tree on GitHub, make **that** repository private: it talks about real people.
 
 ### A research session
 
