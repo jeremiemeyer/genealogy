@@ -11,7 +11,7 @@ updates:
     commit-message:
       prefix: chore
       include: scope
-    # Separate groups so a patch-only PR can auto-merge (dependabot-automerge.yml).
+    # One pull request for all the patches, one for all the minors.
     groups:
       patch:
         update-types: [patch]

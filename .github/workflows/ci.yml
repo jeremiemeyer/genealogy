@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # One job: the whole of it takes about a minute, less than setting up several.
+  # One job: the checks are short, and several jobs would each install everything again.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
