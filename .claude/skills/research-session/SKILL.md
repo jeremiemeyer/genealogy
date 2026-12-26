@@ -16,7 +16,7 @@ Say what you are looking for, where, and what would count as finding it.
 
 ## During
 
-- Read the card of the archive site before opening it. One agent at a time on a site. A 429, a captcha or a refusal: stop there, and go on with something else.
+- In France, read the skill `french-records`. Read the card of the archive site before opening it. One agent at a time on a site. A 429, a captcha or a refusal: stop there, and go on with something else.
 - Tables first, then the record. When the register holds several towns or years, look at a few pages far apart to find your way (`tools/images/contact-sheet.py`).
 - A page downloaded goes in `tree/pages-read/<register>/vNNN.jpg`, original size, even without result.
 - **Found something?** Skill `add-record`. Not before the namesakes are checked (METHOD, 2).

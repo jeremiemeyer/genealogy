@@ -42,9 +42,9 @@ for (const file of list.toString().split("\0").filter(Boolean)) {
   if (!existsSync(resolve(ENGINE, file))) {
     continue
   }
-  // Names of files too. A picture can't be read here: only the fictional example may have some.
-  if (/\.(jpe?g|png|webp|gif|pdf|tiff?|zip|ged)$/i.test(file) && !/^(example|docs)\//.test(file)) {
-    found.push(`${file}: an image or export outside example/ and docs/`)
+  // Names of files too. A picture can't be read here: none belongs here outside docs/.
+  if (/\.(jpe?g|png|webp|gif|pdf|tiff?|zip|ged)$/i.test(file) && !file.startsWith("docs/")) {
+    found.push(`${file}: an image or export outside docs/`)
   }
   const lines = [file, ...readFileSync(resolve(ENGINE, file), "utf8").split("\n")]
   lines.forEach((line, i) => {

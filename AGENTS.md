@@ -5,7 +5,7 @@ A family tree where every link has its proof. This repository is the engine: the
 ## First, which work is this?
 
 - **Research on someone's tree** ("start my tree", "find her parents", "add this record"): read `METHOD.md`, then `tree/HANDOFF.md`. Write only in `tree/`, and commit there. Use the skills below.
-- **Changing the engine** (the app, a tool, a rule, an archive card): write anywhere but `tree/`, and commit here. Try it on the example first: `TREE=example pnpm dev`.
+- **Changing the engine** (the app, a tool, a rule, an archive card): write anywhere but `tree/`, and commit here.
 
 A session can do both, in separate commits in separate repositories. What research teaches about an archive site or the method belongs here, without the family it came from.
 
@@ -14,17 +14,29 @@ A session can do both, in separate commits in separate repositories. What resear
 | Where                              | What                                                                                                                                                                   |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `METHOD.md`                        | The research rules. Read before each research session.                                                                                                                 |
-| `docs/data.md`                     | The files of a tree, field by field. Read before writing in one.                                                                                                       |
-| `docs/france.md`                   | French records: what exists, from when, how to ask.                                                                                                                    |
+| `docs/data.md`                     | The files of a tree, with a card of each kind to copy. Read before writing in one. The tests read it too: a wrong card there fails them.                               |
 | `docs/online.md`                   | Putting a tree online, behind a password.                                                                                                                              |
 | `tools/`                           | Checks and commands, plain Node with no dependency. `paths.mjs` finds the tree, `compile.mjs` turns it into what the app shows, `check.mjs` refuses what has no proof. |
 | `tools/images/`, `tools/archives/` | Filing downloaded images (Python, Pillow); reading one archive site (Playwright).                                                                                      |
 | `app/`                             | The interface: React, Vite. `plugins/` reads the tree, `middleware.ts` is the lock of the online site.                                                                 |
-| `example/`                         | A fictional family that uses every feature. Shown when there is no `tree/`.                                                                                            |
 | `tree/`                            | The user's own tree. Ignored by git here. May be a link to another folder.                                                                                             |
-| `.claude/skills/`                  | `first-session`, `research-session`, `add-record`, `archive-agent-prompt`.                                                                                             |
+| `.claude/skills/`                  | What to do, by kind of work: see below.                                                                                                                                |
 
-Which tree is used: `TREE=<folder>`, else `tree/`, else `example/`.
+Which tree is used: `TREE=<folder>`, else `tree/`. No tree yet: `pnpm tree:init`, or the skill `first-session`.
+
+## Skills
+
+They are plain Markdown files, for any agent. If yours doesn't load them by itself, open the `SKILL.md` that fits before starting.
+
+| Skill                  | When                                                                     |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `first-session`        | Starting a tree, from what the family knows                              |
+| `research-session`     | Looking for an ancestor, from choosing the record to the hand-off        |
+| `french-records`       | Which records exist in France, who has them, which sites refuse an agent |
+| `add-record`           | Reading the image of a record and entering it with its proof             |
+| `archive-agent-prompt` | Having a browser agent download pages; the cards of the archive sites    |
+
+Another country is another skill, such as `italian-records`, with the same sections as `french-records`: what exists and from when, who has it and who can search, how to ask, which sites refuse an agent, the traps. Only what was seen, dated, and in English.
 
 ## Never
 

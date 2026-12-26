@@ -76,6 +76,12 @@ const complete = x => {
 }
 /** `raw`: exactly what the files say, to write them back. */
 export function load(folder = DATABASE, raw = false) {
+  if (!existsSync(resolve(folder, "tree.json"))) {
+    const error = new Error(`No tree in ${resolve(folder, "..")}. Start one with: pnpm tree:init`)
+    // Not a bug: whoever types a command needs the sentence, not where the code stopped.
+    error.stack = error.message
+    throw error
+  }
   const db = Object.fromEntries(
     FILES.map(name => {
       let file = resolve(folder, `${name}.json`)

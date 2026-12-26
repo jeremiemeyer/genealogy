@@ -4,6 +4,6 @@
 
 ## How to check
 
-<!-- The command or the view, and what to look at. Screenshots of the example for anything visible, never of a real tree. -->
+<!-- The command or the view, and what to look at. Screenshots for anything visible, never of a real family. -->
 
 <!-- Agent files: which AGENTS.md, doc or skill this updates, or "none needed". -->

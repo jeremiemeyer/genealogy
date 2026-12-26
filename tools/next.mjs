@@ -1,6 +1,5 @@
 // pnpm tree:next: where the next hour of research is best spent. It changes nothing.
 import { load, positions, shortName } from "./compile.mjs"
-import { isExample } from "./paths.mjs"
 
 const db = load()
 const language = db.tree.language ?? "en"
@@ -32,9 +31,6 @@ function show(title, rows, limit = 10) {
   }
 }
 
-if (isExample) {
-  console.log("Fictional example. Start your own tree with: pnpm tree:init")
-}
 // One record often settles both parents: they are one line.
 const waiting = new Map()
 for (const l of db.links.filter(x => x.awaits)) {

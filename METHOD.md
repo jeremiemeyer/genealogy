@@ -33,12 +33,16 @@ Traps: a younger brother given the name of one who died, cousins with the same n
 - **Transcribe before interpreting**: word for word, in the original language, with `[illegible]` or `[uncertain reading: …]`. Translate afterwards, separately. Always enlarge the record first.
 - **Blind second reading.** A second agent reads the image without being told which name is hoped for. If the two disagree on a name or a date, the link waits.
 - **An index is not a proof.** It helps to find the image.
-- **Ten online trees that say the same thing are worth one**: they copy each other.
+- **Online trees are leads.** Ten that say the same thing are worth one: they copy each other, and sometimes they copy yours. A link may rest on one while waiting, only if the person matches on two points besides the name, and never on a tree that cites neither records nor documents. As soon as a record confirms it, the record becomes the source.
 - **A search that found nothing is noted**: where, which years, which spellings. "The page didn't open" is not "the person isn't there".
 - **When two sources disagree, write the doubt** in `doubts.json`: what each one says, and how to settle it. Once settled, the doubt goes and the answer becomes a fact with its source.
 - **You look at the image yourself** for each link of the first four generations, and wherever there was a namesake.
 
-The check refuses what is impossible: a mother under 13 or over 55, a father under 13 or over 80, a birth after the mother's death or more than ten months after the father's, a marriage before 14, a life of more than 115 years. It points out what is possible but surprising, to reread first. An alert that was verified is noted in `tree.json`, `alertsReviewed`, with the reason.
+The check refuses what is impossible: a mother under 13 or over 55, a father under 13 or over 80, a birth after the mother's death or more than ten months after the father's, a marriage before 14, a life of more than 115 years. It points out what is possible but surprising, to reread first: a mother under 16 or over 45, a father under 16 or over 60, two births of one mother within nine months, a second marriage with no death or divorce known, a marriage before 16, a life of more than 95 years, two people with the same name. An alert that was verified is noted in `tree.json`, `alertsReviewed`, with the reason.
+
+### Test the agent on what you already know
+
+Before trusting an agent, give it the **minimum** about a grandparent whose records you hold: name at birth, first name, decade. It writes its answer before you correct it: all the candidates, its choice, how sure it is, and what would settle it. **One false statement given as certain is a failure.** "I can't tell" is a good answer.
 
 ## 4. In what order
 
@@ -71,7 +75,7 @@ The check refuses what is impossible: a mother under 13 or over 55, a father und
 
 ## 7. Telling a life
 
-`lives.json` has three parts that are never mixed: what the records prove about the person, what was true around them, and what nobody knows. Every sentence has its source. An article about the time proves nothing about the person. A neutral agent rereads each sentence against the sources it cites.
+`lives.json` has three parts that are never mixed: what the records prove about the person, what was true around them, and what nobody knows. Every sentence has its source, one that was really opened and read. An article about the time proves nothing about the person. A neutral agent rereads each sentence against the sources it cites.
 
 Memories count: a nickname, a trade, a phrase. Note them all in `MEMORIES.md`, with who said it and when, even those that turn out to be wrong. A memory is not a proof.
 

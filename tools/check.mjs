@@ -3,7 +3,7 @@ import { existsSync, readdirSync, realpathSync } from "node:fs"
 import { relative, resolve } from "node:path"
 import { alerts } from "./alerts.mjs"
 import { catalogue as filedImages, DATABASE, load, numbers } from "./compile.mjs"
-import { isExample, TREE } from "./paths.mjs"
+import { TREE } from "./paths.mjs"
 
 export function check(db, folder = DATABASE) {
   const errors = []
@@ -313,7 +313,7 @@ export function check(db, folder = DATABASE) {
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(import.meta.filename)) {
   const db = load()
   const errors = check(db)
-  console.log(isExample ? "Fictional example (your own tree goes in tree/, see README)" : TREE)
+  console.log(TREE)
   console.log(
     errors.length
       ? errors.join("\n")

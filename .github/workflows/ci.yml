@@ -29,5 +29,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm test
+      # A new tree, as someone who has just cloned makes it.
+      - run: pnpm tree:init --first-name Ada --last-name Test --sex F --language en
       - run: pnpm tree:check
       - run: pnpm build
