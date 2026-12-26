@@ -1,0 +1,163 @@
+import { mkdtempSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { resolve } from "node:path"
+import { describe, expect, test } from "vitest"
+import { validate } from "../app/plugins/validate.ts"
+import { check } from "./check.mjs"
+import { compile, forOthers, leaks, load, withoutOnlineTrees } from "./compile.mjs"
+import { gedcom } from "./gedcom.mjs"
+import { ENGINE } from "./paths.mjs"
+
+// Always the example, whatever tree is in use here.
+const folder = resolve(ENGINE, "example/database")
+const example = () => load(folder)
+const link = (db, child, parent) => db.links.find(l => l.child === child && l.parent === parent)
+const source = (db, id) => db.sources.find(s => s.id === id)
+const fact = (db, type, person) => db.facts.find(f => f.type === type && f.people.some(p => p.person === person))
+
+test("the example passes", () => {
+  expect(check(example(), folder)).toEqual([])
+})
+
+/** Each case breaks one thing in the example. The check must say so. */
+const broken = {
+  "a link without a source": [db => (link(db, "marc-valbrune", "henri-valbrune").sources = []), "no source"],
+  "a link scored above its source": [
+    db => (link(db, "claire-osterval", "paul-osterval").bestSource = "record"),
+    "no such source is given",
+  ],
+  "a record without its image": [db => delete source(db, "nantes-1898-birth-212").image, "record without its image"],
+  "a record without its link": [db => delete source(db, "nantes-1898-birth-212").url, "record without its link"],
+  "a record without the words read": [
+    db => delete source(db, "nantes-1898-birth-212").highlights,
+    "without the words read on it",
+  ],
+  "an image that isn't there": [
+    db => (source(db, "nantes-1898-birth-212").image = "../captures/none.jpg"),
+    "image not found",
+  ],
+  "an online tree without the record it awaits": [
+    db => delete link(db, "paul-osterval", "leon-osterval").awaits,
+    "the record it awaits is not named",
+  ],
+  "an online tree that matches on the name only": [
+    db => {
+      link(db, "paul-osterval", "berthe-quillevain").matches = []
+    },
+    "at least two points that match",
+  ],
+  "a second father": [
+    db => db.links.push({ ...link(db, "marc-valbrune", "henri-valbrune"), parent: "paul-osterval" }),
+    "two fathers",
+  ],
+  "a text that says another date": [
+    db => (fact(db, "birth", "auguste-valbrune").date = "1899-03-11"),
+    "the text does not say 1899-03-11",
+  ],
+  "a birth after the mother's death": [
+    db =>
+      db.facts.push({
+        ...fact(db, "birth", "josephine-brisemond"),
+        id: "early-death",
+        type: "death",
+        date: "1897",
+        people: [{ person: "josephine-brisemond", value: { en: "1897", fr: "1897" } }],
+      }),
+    "born after the death of josephine-brisemond",
+  ],
+  "a person linked to nobody": [db => db.people.push({ ...db.people[1], id: "stranger" }), "linked to nobody"],
+  "someone who is their own ancestor": [
+    db =>
+      db.links.push({
+        ...link(db, "marc-valbrune", "henri-valbrune"),
+        child: "pierre-valbrune",
+        parent: "marc-valbrune",
+      }),
+    "their own ancestor",
+  ],
+  "a sister who may be alive": [db => (db.siblings[0].birth = "1980"), "may be alive"],
+  "a task in an unknown state": [db => (db.tasks[0].state = "maybe"), "state must be"],
+}
+test.each(Object.entries(broken))("%s is refused", (_, [damage, message]) => {
+  const db = example()
+  damage(db)
+  // "the en text" and "the fr text": the language doesn't matter here.
+  expect(
+    check(db, folder)
+      .join("\n")
+      .replace(/the (en|fr) text/g, "the text"),
+  ).toContain(message)
+})
+
+describe("a new tree", () => {
+  const start = files => {
+    const dir = mkdtempSync(resolve(tmpdir(), "tree-"))
+    for (const [name, content] of Object.entries(files)) {
+      writeFileSync(resolve(dir, `${name}.json`), JSON.stringify(content))
+    }
+    return load(dir)
+  }
+  const me = { id: "me", firstName: "Me", lastName: "FIRST", sex: "F" }
+
+  test("one person and two files are enough", () => {
+    const db = start({ tree: { root: "me" }, people: [me] })
+    expect(check(db, tmpdir())).toEqual([])
+    expect(validate(compile(db))).toEqual([])
+  })
+  test("a text in one language shows in both, and a fact names itself", () => {
+    const db = start({
+      tree: { root: "me" },
+      people: [me],
+      sources: [{ id: "family", kind: "testimony", cite: "Famille" }],
+      facts: [
+        {
+          id: "b",
+          type: "birth",
+          people: [{ person: "me", value: { fr: "en 1990" } }],
+          sources: [{ source: "family" }],
+        },
+      ],
+    })
+    expect(compile(db).PEOPLE[1].facts[0]).toEqual([
+      { en: "Birth", fr: "Naissance" },
+      { en: "en 1990", fr: "en 1990" },
+      { en: "Famille", fr: "Famille" },
+    ])
+  })
+})
+
+describe("for the site online", () => {
+  test("tasks, stories and ways to settle a doubt stay here", () => {
+    const db = example()
+    const text = JSON.stringify(compile(forOthers(db)))
+    for (const kept of ["military record", "bees", "Read his birth record in Angers"]) {
+      expect(JSON.stringify(compile(db))).toContain(kept)
+      expect(text).not.toContain(kept)
+    }
+  })
+  test("a private word that is left is found", () => {
+    const db = example()
+    db.tree.private = { words: ["TALLANDEAU"], tellers: [] }
+    expect(leaks(compile(forOthers(db)), db).length).toBeGreaterThan(0)
+  })
+  test("without private words, only the to-do list counts as a leak", () => {
+    const db = example()
+    expect(leaks(compile(forOthers(db)), db)).toEqual([])
+    expect(leaks(compile(db), db)).toEqual(["/TODO"])
+  })
+})
+
+test("hiding online trees removes everything that rests only on them", () => {
+  const ids = withoutOnlineTrees(example()).people.map(p => p.id)
+  expect(ids).toContain("paul-osterval")
+  expect(ids).not.toContain("leon-osterval")
+  expect(ids).not.toContain("prosper-osterval")
+})
+
+test("the GEDCOM file holds everyone, in lines short enough", () => {
+  const db = example()
+  const lines = gedcom(db, "en").split("\r\n")
+  expect(lines.filter(l => l.endsWith(" INDI"))).toHaveLength(db.people.length)
+  expect(Math.max(...lines.map(l => l.length))).toBeLessThanOrEqual(255)
+  expect(lines.at(-2)).toBe("0 TRLR")
+})

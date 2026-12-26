@@ -1,0 +1,39 @@
+/* Only there for the keyboard and screen readers: the drawing shows who has focus. */
+.person {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.hint {
+  position: fixed;
+  z-index: 40;
+  max-width: 280px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #2b2c27;
+  color: #f7f6f1;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 6px 20px #0000002e;
+  pointer-events: none;
+  animation: appear 125ms var(--ease-out);
+}
+.hint strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+.hint small {
+  display: block;
+  color: #c9c8be;
+  font-size: 12.5px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

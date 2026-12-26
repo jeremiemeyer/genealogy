@@ -1,0 +1,469 @@
+[
+  {
+    "id": "m-birth",
+    "type": "birth",
+    "date": "1958",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "marc-valbrune",
+        "value": {
+          "en": "1958, Nantes",
+          "fr": "1958, Nantes"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "c-birth-2",
+    "type": "birth",
+    "date": "1961",
+    "place": "Blois",
+    "people": [
+      {
+        "person": "claire-osterval",
+        "value": {
+          "en": "1961, Blois",
+          "fr": "1961, Blois"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family"
+      }
+    ]
+  },
+  {
+    "id": "h-birth-3",
+    "type": "birth",
+    "date": "1929-02-06",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "henri-valbrune",
+        "value": {
+          "en": "6 February 1929, Nantes",
+          "fr": "6 février 1929, Nantes"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "h-death-4",
+    "type": "death",
+    "date": "2003-11-19",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "henri-valbrune",
+        "value": {
+          "en": "19 November 2003, Nantes",
+          "fr": "19 novembre 2003, Nantes"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "h-occupation-5",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "henri-valbrune",
+        "value": {
+          "en": "Tram driver",
+          "fr": "Conducteur de tramway"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "memory-claire"
+      }
+    ]
+  },
+  {
+    "id": "o-birth-6",
+    "type": "birth",
+    "date": "1932",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "odette-mirecour",
+        "value": {
+          "en": "1932, Nantes",
+          "fr": "1932, Nantes"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "henri-valbrune-marriage-7",
+    "type": "marriage",
+    "date": "1956-04-14",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "henri-valbrune",
+        "value": {
+          "en": "14 April 1956 to Odette MIRECOUR",
+          "fr": "14 avril 1956 avec Odette MIRECOUR"
+        }
+      },
+      {
+        "person": "odette-mirecour",
+        "value": {
+          "en": "14 April 1956 to Henri VALBRUNE",
+          "fr": "14 avril 1956 avec Henri VALBRUNE"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "p-birth-8",
+    "type": "birth",
+    "date": "1930",
+    "place": "Tours",
+    "people": [
+      {
+        "person": "paul-osterval",
+        "value": {
+          "en": "1930, Tours",
+          "fr": "1930, Tours"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "online-tree-loire"
+      }
+    ]
+  },
+  {
+    "id": "j-note-9",
+    "type": "note",
+    "people": [
+      {
+        "person": "jeanne-faucheret",
+        "value": {
+          "en": "She kept bees, and sold the honey at the market of Blois",
+          "fr": "Elle avait des abeilles, et vendait son miel au marché de Blois"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "memory-claire"
+      }
+    ]
+  },
+  {
+    "id": "a-birth-10",
+    "type": "birth",
+    "date": "1898-03-11",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "auguste-valbrune",
+        "value": {
+          "en": "11 March 1898, Nantes, record no. 212",
+          "fr": "11 mars 1898, Nantes, acte n° 212"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1898-birth-212"
+      }
+    ]
+  },
+  {
+    "id": "auguste-valbrune-marriage-11",
+    "type": "marriage",
+    "date": "1927-06-04",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "auguste-valbrune",
+        "value": {
+          "en": "4 June 1927 to Marie TALLANDEAU, record no. 431",
+          "fr": "4 juin 1927 avec Marie TALLANDEAU, acte n° 431"
+        }
+      },
+      {
+        "person": "marie-tallandeau",
+        "value": {
+          "en": "4 June 1927 to Auguste VALBRUNE, record no. 431",
+          "fr": "4 juin 1927 avec Auguste VALBRUNE, acte n° 431"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1927-marriage-431"
+      }
+    ]
+  },
+  {
+    "id": "a-death-12",
+    "type": "death",
+    "date": "1971",
+    "place": "Nantes",
+    "people": [
+      {
+        "person": "auguste-valbrune",
+        "value": {
+          "en": "1971, Nantes",
+          "fr": "1971, Nantes"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "family-book"
+      }
+    ]
+  },
+  {
+    "id": "a-occupation-13",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "auguste-valbrune",
+        "value": {
+          "en": "Mechanic in 1927",
+          "fr": "Mécanicien en 1927"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1927-marriage-431"
+      }
+    ]
+  },
+  {
+    "id": "m-birth-14",
+    "type": "birth",
+    "date": "1902-10-02",
+    "place": "Angers",
+    "people": [
+      {
+        "person": "marie-tallandeau",
+        "value": {
+          "en": "2 October 1902, Angers",
+          "fr": "2 octobre 1902, Angers"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1927-marriage-431"
+      }
+    ]
+  },
+  {
+    "id": "m-occupation-15",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "marie-tallandeau",
+        "value": {
+          "en": "Ironer in 1927",
+          "fr": "Repasseuse en 1927"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1927-marriage-431"
+      }
+    ]
+  },
+  {
+    "id": "l-birth-16",
+    "type": "birth",
+    "date": "1901",
+    "people": [
+      {
+        "person": "leon-osterval",
+        "value": {
+          "en": "1901",
+          "fr": "1901"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "online-tree-loire"
+      }
+    ]
+  },
+  {
+    "id": "j-birth-17",
+    "type": "birth",
+    "date": "1868-08-03",
+    "place": "Angers",
+    "people": [
+      {
+        "person": "jules-valbrune",
+        "value": {
+          "en": "3 August 1868, Angers",
+          "fr": "3 août 1868, Angers"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      }
+    ]
+  },
+  {
+    "id": "jules-valbrune-marriage-18",
+    "type": "marriage",
+    "date": "1896-04-25",
+    "place": "Angers",
+    "people": [
+      {
+        "person": "jules-valbrune",
+        "value": {
+          "en": "25 April 1896 to Joséphine BRISEMOND, record no. 97",
+          "fr": "25 avril 1896 avec Joséphine BRISEMOND, acte n° 97"
+        }
+      },
+      {
+        "person": "josephine-brisemond",
+        "value": {
+          "en": "25 April 1896 to Jules VALBRUNE, record no. 97",
+          "fr": "25 avril 1896 avec Jules VALBRUNE, acte n° 97"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      }
+    ]
+  },
+  {
+    "id": "j-occupation-19",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "jules-valbrune",
+        "value": {
+          "en": "Shipwright in 1898",
+          "fr": "Charpentier de marine en 1898"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "nantes-1898-birth-212"
+      }
+    ]
+  },
+  {
+    "id": "j-birth-20",
+    "type": "birth",
+    "date": "1873-05-09",
+    "place": "Angers",
+    "people": [
+      {
+        "person": "josephine-brisemond",
+        "value": {
+          "en": "9 May 1873, Angers",
+          "fr": "9 mai 1873, Angers"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      }
+    ]
+  },
+  {
+    "id": "j-occupation-21",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "josephine-brisemond",
+        "value": {
+          "en": "Seamstress in 1896 and 1898",
+          "fr": "Couturière en 1896 et 1898"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      },
+      {
+        "source": "nantes-1898-birth-212"
+      }
+    ]
+  },
+  {
+    "id": "p-occupation-22",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "pierre-valbrune",
+        "value": {
+          "en": "Boatman in 1896",
+          "fr": "Batelier en 1896"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      }
+    ]
+  },
+  {
+    "id": "a-occupation-23",
+    "type": "occupation",
+    "people": [
+      {
+        "person": "anne-corvelle",
+        "value": {
+          "en": "Laundress in 1896",
+          "fr": "Blanchisseuse en 1896"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "source": "angers-1896-marriage-97"
+      }
+    ]
+  }
+]

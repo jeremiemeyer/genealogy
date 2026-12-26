@@ -1,0 +1,403 @@
+[
+  {
+    "version": 1,
+    "date": "2026-12-23",
+    "max": 6,
+    "source": {
+      "label": {
+        "en": "Source that names the link",
+        "fr": "Source qui nomme le lien"
+      },
+      "meaning": {
+        "en": "The best source that names this parent-child link.",
+        "fr": "La meilleure source qui nomme ce lien parent-enfant."
+      },
+      "values": {
+        "record": {
+          "points": 3,
+          "label": {
+            "en": "Original record read",
+            "fr": "Acte original lu"
+          },
+          "meaning": {
+            "en": "An original record, read, names the link.",
+            "fr": "Un acte original, lu, nomme le lien."
+          }
+        },
+        "familyBook": {
+          "points": 2,
+          "label": {
+            "en": "Family record book",
+            "fr": "Livret de famille"
+          },
+          "meaning": {
+            "en": "A family record book (livret de famille) names the link.",
+            "fr": "Un livret de famille nomme le lien."
+          }
+        },
+        "testimony": {
+          "points": 1,
+          "label": {
+            "en": "Direct testimony",
+            "fr": "Témoignage direct"
+          },
+          "meaning": {
+            "en": "A direct testimony names the link, with no written source yet.",
+            "fr": "Un témoignage direct nomme le lien, sans source écrite pour l'instant."
+          }
+        },
+        "deduction": {
+          "points": 0,
+          "label": {
+            "en": "Deduction, index or online tree",
+            "fr": "Déduction, index ou arbre en ligne"
+          },
+          "meaning": {
+            "en": "The link comes from a deduction, an index or an online tree. Ten online trees that copy each other are worth 0.",
+            "fr": "Le lien vient d'une déduction, d'un index ou d'un arbre en ligne. Dix arbres en ligne qui se recopient valent 0."
+          }
+        }
+      }
+    },
+    "criteria": {
+      "secondRecord": {
+        "points": 1,
+        "label": {
+          "en": "Second record",
+          "fr": "Deuxième acte"
+        },
+        "meaning": {
+          "en": "A second record names the same link.",
+          "fr": "Un deuxième acte nomme le même lien."
+        }
+      },
+      "identity": {
+        "points": 1,
+        "label": {
+          "en": "Identity fixed",
+          "fr": "Identité fixée"
+        },
+        "meaning": {
+          "en": "An exact date or a relative agrees in two sources, so this is not a namesake.",
+          "fr": "Une date exacte ou un proche concorde dans deux sources, donc pas un homonyme."
+        }
+      },
+      "reread": {
+        "points": 1,
+        "label": {
+          "en": "Read twice",
+          "fr": "Double lecture"
+        },
+        "meaning": {
+          "en": "Read again blind by another agent, or checked on the image by hand.",
+          "fr": "Relu à l'aveugle par un autre agent ou contrôlé à la main sur l’image."
+        }
+      },
+      "conflict": {
+        "points": -1,
+        "label": {
+          "en": "Open contradiction",
+          "fr": "Contradiction ouverte"
+        },
+        "meaning": {
+          "en": "An open contradiction takes one point away.",
+          "fr": "Une contradiction ouverte retire un point."
+        }
+      }
+    },
+    "written": ["record", "familyBook"],
+    "rules": {
+      "bonuses": {
+        "en": "The bonuses only count if a written source names the link.",
+        "fr": "Les bonus ne comptent que si une source écrite nomme le lien."
+      },
+      "branch": {
+        "en": "The score of a branch is its weakest link, never an average.",
+        "fr": "Le score d'une branche est son lien le plus faible, jamais une moyenne."
+      },
+      "notProbability": {
+        "en": "This score measures the evidence gathered. It is not a probability: a link scored 1 can be entirely true.",
+        "fr": "Ce score mesure les preuves réunies. Ce n'est pas une probabilité : un lien noté 1 peut être tout à fait vrai."
+      }
+    }
+  },
+  {
+    "version": 2,
+    "date": "2026-12-23",
+    "max": 6,
+    "source": {
+      "label": {
+        "en": "Source that names the link",
+        "fr": "Source qui nomme le lien"
+      },
+      "meaning": {
+        "en": "The best source that names this parent-child link.",
+        "fr": "La meilleure source qui nomme ce lien parent-enfant."
+      },
+      "values": {
+        "known": {
+          "points": 0,
+          "label": {
+            "en": "Known first-hand",
+            "fr": "Connu directement"
+          },
+          "meaning": {
+            "en": "The family knows this link first-hand.",
+            "fr": "La famille connaît directement ce lien."
+          }
+        },
+        "record": {
+          "points": 3,
+          "label": {
+            "en": "Original record read",
+            "fr": "Acte original lu"
+          },
+          "meaning": {
+            "en": "An original record, read, names the link.",
+            "fr": "Un acte original, lu, nomme le lien."
+          }
+        },
+        "familyBook": {
+          "points": 2,
+          "label": {
+            "en": "Family record book",
+            "fr": "Livret de famille"
+          },
+          "meaning": {
+            "en": "A family record book (livret de famille) names the link.",
+            "fr": "Un livret de famille nomme le lien."
+          }
+        },
+        "testimony": {
+          "points": 1,
+          "label": {
+            "en": "Direct testimony",
+            "fr": "Témoignage direct"
+          },
+          "meaning": {
+            "en": "A direct testimony names the link, with no written source yet.",
+            "fr": "Un témoignage direct nomme le lien, sans source écrite pour l'instant."
+          }
+        },
+        "deduction": {
+          "points": 0,
+          "label": {
+            "en": "Deduction, index or online tree",
+            "fr": "Déduction, index ou arbre en ligne"
+          },
+          "meaning": {
+            "en": "The link comes from a deduction, an index or an online tree. Ten online trees that copy each other are worth 0.",
+            "fr": "Le lien vient d'une déduction, d'un index ou d'un arbre en ligne. Dix arbres en ligne qui se recopient valent 0."
+          }
+        }
+      }
+    },
+    "criteria": {
+      "secondRecord": {
+        "points": 1,
+        "label": {
+          "en": "Second record",
+          "fr": "Deuxième acte"
+        },
+        "meaning": {
+          "en": "A second record names the same link.",
+          "fr": "Un deuxième acte nomme le même lien."
+        }
+      },
+      "identity": {
+        "points": 1,
+        "label": {
+          "en": "Identity fixed",
+          "fr": "Identité fixée"
+        },
+        "meaning": {
+          "en": "An exact date or a relative agrees in two sources, so this is not a namesake.",
+          "fr": "Une date exacte ou un proche concorde dans deux sources, donc pas un homonyme."
+        }
+      },
+      "reread": {
+        "points": 1,
+        "label": {
+          "en": "Read twice",
+          "fr": "Double lecture"
+        },
+        "meaning": {
+          "en": "Read again blind by another agent, or checked on the image by hand.",
+          "fr": "Relu à l'aveugle par un autre agent ou contrôlé à la main sur l’image."
+        }
+      },
+      "conflict": {
+        "points": -1,
+        "label": {
+          "en": "Open contradiction",
+          "fr": "Contradiction ouverte"
+        },
+        "meaning": {
+          "en": "An open contradiction takes one point away.",
+          "fr": "Une contradiction ouverte retire un point."
+        }
+      }
+    },
+    "written": ["record", "familyBook"],
+    "settled": ["known"],
+    "rules": {
+      "bonuses": {
+        "en": "The bonuses only count if a written source names the link.",
+        "fr": "Les bonus ne comptent que si une source écrite nomme le lien."
+      },
+      "branch": {
+        "en": "The score of a branch is its weakest link, never an average.",
+        "fr": "Le score d'une branche est son lien le plus faible, jamais une moyenne."
+      },
+      "notProbability": {
+        "en": "This score measures the evidence gathered. It is not a probability: a link scored 1 can be entirely true.",
+        "fr": "Ce score mesure les preuves réunies. Ce n'est pas une probabilité : un lien noté 1 peut être tout à fait vrai."
+      }
+    }
+  },
+  {
+    "version": 3,
+    "date": "2026-12-24",
+    "max": 6,
+    "source": {
+      "label": {
+        "en": "Source that names the link",
+        "fr": "Source qui nomme le lien"
+      },
+      "meaning": {
+        "en": "The best source that names this parent-child link.",
+        "fr": "La meilleure source qui nomme ce lien parent-enfant."
+      },
+      "values": {
+        "known": {
+          "points": 0,
+          "label": {
+            "en": "Known first-hand",
+            "fr": "Connu directement"
+          },
+          "meaning": {
+            "en": "The family knows this link first-hand.",
+            "fr": "La famille connaît directement ce lien."
+          }
+        },
+        "record": {
+          "points": 3,
+          "label": {
+            "en": "Original record read",
+            "fr": "Acte original lu"
+          },
+          "meaning": {
+            "en": "An original record, read, names the link.",
+            "fr": "Un acte original, lu, nomme le lien."
+          }
+        },
+        "familyBook": {
+          "points": 2,
+          "label": {
+            "en": "Family record book",
+            "fr": "Livret de famille"
+          },
+          "meaning": {
+            "en": "A family record book (livret de famille) names the link.",
+            "fr": "Un livret de famille nomme le lien."
+          }
+        },
+        "testimony": {
+          "points": 1,
+          "label": {
+            "en": "Direct testimony",
+            "fr": "Témoignage direct"
+          },
+          "meaning": {
+            "en": "A direct testimony names the link, with no written source yet.",
+            "fr": "Un témoignage direct nomme le lien, sans source écrite pour l'instant."
+          }
+        },
+        "deduction": {
+          "points": 0,
+          "label": {
+            "en": "Deduction or index",
+            "fr": "Déduction ou index"
+          },
+          "meaning": {
+            "en": "The link comes from a deduction or an index.",
+            "fr": "Le lien vient d'une déduction ou d'un index."
+          }
+        },
+        "onlineTree": {
+          "points": 0,
+          "label": {
+            "en": "Online tree, not proven",
+            "fr": "Arbre en ligne, non prouvé"
+          },
+          "meaning": {
+            "en": "Someone else’s online tree names the link, and the person matches on several points. No record seen. Ten trees that copy each other are worth one.",
+            "fr": "L'arbre en ligne de quelqu'un d'autre nomme le lien, et la personne correspond sur plusieurs points. Aucun acte vu. Dix arbres qui se recopient en valent un seul."
+          }
+        }
+      }
+    },
+    "criteria": {
+      "secondRecord": {
+        "points": 1,
+        "label": {
+          "en": "Second record",
+          "fr": "Deuxième acte"
+        },
+        "meaning": {
+          "en": "A second record names the same link.",
+          "fr": "Un deuxième acte nomme le même lien."
+        }
+      },
+      "identity": {
+        "points": 1,
+        "label": {
+          "en": "Identity fixed",
+          "fr": "Identité fixée"
+        },
+        "meaning": {
+          "en": "An exact date or a relative agrees in two sources, so this is not a namesake.",
+          "fr": "Une date exacte ou un proche concorde dans deux sources, donc pas un homonyme."
+        }
+      },
+      "reread": {
+        "points": 1,
+        "label": {
+          "en": "Read twice",
+          "fr": "Double lecture"
+        },
+        "meaning": {
+          "en": "Read again blind by another agent, or checked on the image by hand.",
+          "fr": "Relu à l'aveugle par un autre agent ou contrôlé à la main sur l’image."
+        }
+      },
+      "conflict": {
+        "points": -1,
+        "label": {
+          "en": "Open contradiction",
+          "fr": "Contradiction ouverte"
+        },
+        "meaning": {
+          "en": "An open contradiction takes one point away.",
+          "fr": "Une contradiction ouverte retire un point."
+        }
+      }
+    },
+    "written": ["record", "familyBook"],
+    "settled": ["known"],
+    "rules": {
+      "bonuses": {
+        "en": "The bonuses only count if a written source names the link.",
+        "fr": "Les bonus ne comptent que si une source écrite nomme le lien."
+      },
+      "branch": {
+        "en": "The score of a branch is its weakest link, never an average.",
+        "fr": "Le score d'une branche est son lien le plus faible, jamais une moyenne."
+      },
+      "notProbability": {
+        "en": "This score measures the evidence gathered. It is not a probability: a link scored 1 can be entirely true.",
+        "fr": "Ce score mesure les preuves réunies. Ce n'est pas une probabilité : un lien noté 1 peut être tout à fait vrai."
+      }
+    }
+  }
+]

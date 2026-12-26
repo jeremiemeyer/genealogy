@@ -1,0 +1,48 @@
+.group {
+  display: flex;
+  height: 46px;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 40px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+.choice[data-pressed] {
+  background: var(--active);
+  color: var(--ink);
+}
+.group[data-wide] {
+  height: 52px;
+  margin: 6px 0 10px;
+  padding: 4px;
+  background: var(--hollow);
+  box-shadow: none;
+}
+.group[data-wide] .choice {
+  flex: 1;
+  font-size: 15px;
+}
+.group[data-wide] .choice[data-pressed] {
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px #1f201c14,
+    0 1px 3px #1f201c14;
+}
+@media (hover: hover) and (pointer: fine) {
+  .choice:not([data-pressed]):hover {
+    color: var(--ink);
+  }
+}

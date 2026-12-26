@@ -1,0 +1,32 @@
+[
+  {
+    "file": "captures/angers/marriages-1896-valbrune-brisemond-view140.jpg",
+    "status": "full",
+    "width": 2000,
+    "height": 1500,
+    "ref": "Example archives · Angers · marriages 1896 · view 140",
+    "url": "https://example.org/registers/angers-marriages-1896/140",
+    "view": 140,
+    "consulted": "2026-12-26"
+  },
+  {
+    "file": "captures/nantes/births-1898-valbrune-view012.jpg",
+    "status": "full",
+    "width": 2000,
+    "height": 1500,
+    "ref": "Example archives · Nantes · births 1898 · view 12",
+    "url": "https://example.org/registers/nantes-births-1898/12",
+    "view": 12,
+    "consulted": "2026-12-26"
+  },
+  {
+    "file": "captures/nantes/marriages-1927-valbrune-tallandeau-view088.jpg",
+    "status": "full",
+    "width": 2000,
+    "height": 1500,
+    "ref": "Example archives · Nantes · marriages 1927 · view 88",
+    "url": "https://example.org/registers/nantes-marriages-1927/88",
+    "view": 88,
+    "consulted": "2026-12-26"
+  }
+]

@@ -1,0 +1,15 @@
+# Your own tree: a private repository of its own, or a link to one. Never committed here.
+# No slash at the end: with one, a link would not be ignored.
+/tree
+
+node_modules
+dist
+.vercel
+.env*
+!.env.example
+.DS_Store
+*.log
+__pycache__
+
+# claude code (personal settings)
+.claude/settings.local.json

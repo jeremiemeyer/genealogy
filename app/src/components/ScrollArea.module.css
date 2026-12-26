@@ -1,0 +1,65 @@
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.bar {
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: 12px;
+  margin: 4px 1px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.bar[data-hovering],
+.bar[data-scrolling],
+.viewport:focus-visible ~ .bar {
+  opacity: 1;
+}
+.bar[data-scrolling] {
+  transition-duration: 0ms;
+}
+.thumb {
+  width: 4px;
+  border-radius: 4px;
+  background: #bdbbae;
+  transition: background-color 140ms ease;
+}
+/* A finger or a mouse can grab more than the thin line. */
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+.bar:hover .thumb,
+.thumb:active {
+  background: #8a8c82;
+}
+/* Reached with the keyboard: the bar takes the accent color instead of a ring around the whole list. */
+.viewport:focus-visible ~ .bar .thumb {
+  background: var(--accent);
+}
+.bar[data-orientation="horizontal"] {
+  flex-direction: column;
+  width: auto;
+  height: 12px;
+  margin: 1px 4px;
+}
+.bar[data-orientation="horizontal"] .thumb {
+  width: auto;
+  height: 4px;
+}
+.bar[data-orientation="horizontal"] .thumb::before {
+  inset: -4px 0;
+}
+.viewport:focus-visible ~ .bar .thumb {
+  background: var(--ink);
+}

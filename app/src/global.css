@@ -1,0 +1,152 @@
+:root {
+  --background: #f7f6f1;
+  --card: #fdfcf9;
+  --hollow: #f1efe9;
+  --active: #eceae3;
+  --ink: #1f201c;
+  --soft: #45473f;
+  --muted: #6c6e65;
+  --faint: #9b9c93;
+  --line: #e7e5dc;
+  --accent: #2e6a68;
+  --record: #2f7d4f;
+  --family-book: #c08a2b;
+  --online-tree: #b4532a;
+  --night: #121211;
+  --night-card: #1c1c1a;
+  --night-row: #262624;
+  --night-ink: #f3f1ea;
+  --night-muted: #a3a299;
+  --mark: #f2d27a;
+  --serif: "Newsreader Variable", "New York", ui-serif, Georgia, serif;
+  /* The display cut of the serif: highest optical size, for titles. To be set after any `font` shorthand, which resets it. */
+  --display: "opsz" 72;
+  --display-weight: 460;
+  --display-tracking: -0.03em;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --shadow: 0 0 0 0.5px #1f201c0f, 0 1px 2px #1f201c0a, 0 6px 20px #1f201c0d;
+  --shadow-high: 0 0 0 0.5px #1f201c12, 0 2px 6px #1f201c0a, 0 28px 70px #1f201c26;
+  --shadow-paper: 0 0 0 0.5px #1f201c1f, 0 1px 2px #1f201c14, 0 8px 22px #1f201c14;
+  --edge: 20px;
+  /* On its side, a phone keeps its notch and its round corners on the left and the right. */
+  --left: max(var(--edge), env(safe-area-inset-left, 0px));
+  --right: max(var(--edge), env(safe-area-inset-right, 0px));
+  --top: calc(var(--edge) + env(safe-area-inset-top, 0px));
+  --bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  /* Scrolling content: room under the header and above the navigation. */
+  --view-padding: calc(104px + env(safe-area-inset-top, 0px)) 32px calc(120px + env(safe-area-inset-bottom, 0px));
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--background);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#root {
+  isolation: isolate;
+  height: 100dvh;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+ul,
+ol {
+  list-style: none;
+}
+/*
+ * Separators, one rule for every list: a line goes BETWEEN two items of the same list,
+ * never before the first nor after the last, so a list of one has none.
+ * Sections are separated by space, not by a line.
+ */
+[data-divided] > * + * {
+  border-top: 1px solid var(--line);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button,
+[role="tab"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+/* A click never draws a ring. The keyboard gets a thin, quiet one. */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity, color, background-color !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,552 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #1f201c;
+  opacity: calc(0.3 * (1 - var(--drawer-swipe-progress, 0)));
+  transition: opacity 300ms var(--ease-drawer);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+.backdrop[data-swiping] {
+  transition-duration: 0ms;
+}
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px;
+  pointer-events: none;
+}
+.sheet {
+  /* The close button sits in the middle of the compact header. */
+  --compact: 70px;
+  /* Side padding of the content, given back by what runs from edge to edge. */
+  --side: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow-high);
+  outline: none;
+  pointer-events: auto;
+  transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
+  transform-origin: 100% 50%;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 180ms ease;
+}
+.sheet[data-swiping] {
+  transition-duration: 0ms;
+  user-select: none;
+}
+/* It appears in place, a few pixels to the right and slightly smaller: it does not travel across the screen. */
+.sheet[data-starting-style],
+.sheet[data-ending-style] {
+  transform: translateX(18px) scale(0.985);
+  opacity: 0;
+}
+.sheet[data-ending-style] {
+  transition-duration: 160ms;
+}
+.scrollArea {
+  flex: 1;
+}
+/* The text fades out at the bottom as long as there is more to read. */
+.scrollArea::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 56px;
+  background: linear-gradient(to top, var(--card), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.scrollArea[data-overflow-y-end]::after {
+  opacity: 1;
+}
+/* Starts below the close button. Above the compact header and the tabs that stick to the top. */
+.scrollbar {
+  z-index: 4;
+  margin-block: 76px 22px;
+}
+.content {
+  padding: 34px var(--side) 40px;
+}
+/* A sheet only moves up and down. Base UI sets both axes in the style attribute. */
+.vertical {
+  overflow-x: hidden !important;
+}
+/* Above the compact header, which slides under it. */
+.close {
+  position: absolute;
+  z-index: 5;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--hollow);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
+}
+.close:active {
+  transform: scale(0.94);
+  background: var(--active);
+}
+.grip {
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: #d6d4ca;
+}
+
+.compactAnchor {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 0;
+}
+.compact {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--side));
+  right: calc(-1 * var(--side));
+  display: flex;
+  align-items: center;
+  height: var(--compact);
+  padding: 0 66px 0 var(--side);
+  background: var(--card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.compactRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: var(--display-weight) 19px/1.2 var(--serif);
+  font-variation-settings: var(--display);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform: translateY(4px);
+  transition: transform 200ms var(--ease-out);
+}
+/* Centered on the capitals; the padding leaves room for the descenders. */
+.compactName {
+  min-width: 0;
+  padding-block: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-box: trim-both cap alphabetic;
+}
+.content[data-scrolled] .compact {
+  opacity: 1;
+}
+.content[data-scrolled] .compactRow {
+  transform: none;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 40px;
+}
+.heads {
+  min-width: 0;
+}
+.eyebrow {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font: italic 400 16px/1.4 var(--serif);
+  font-variation-settings: "opsz" 30;
+}
+.title {
+  font: var(--display-weight) 30px/1.08 var(--serif);
+  font-variation-settings: var(--display);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.title[data-large] {
+  font-size: 40px;
+}
+.subtitle {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.callout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--hollow);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.note {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--hollow);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.doubt {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--hollow);
+}
+.doubt .facts {
+  margin: 6px 0 10px;
+}
+.doubt .fact {
+  padding: 8px 0;
+}
+.question {
+  margin: 6px 0 4px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+.action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--hollow);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
+}
+.action[data-primary] {
+  background: var(--ink);
+  color: var(--card);
+}
+.action:active {
+  transform: scale(0.98);
+}
+
+.tabs {
+  margin-top: 22px;
+}
+.tabList {
+  position: sticky;
+  top: var(--compact);
+  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--hollow);
+}
+.tabList::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -6px calc(-1 * var(--side)) -10px;
+  background: var(--card);
+}
+.tabList::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--hollow);
+}
+.tabIndicator {
+  position: absolute;
+  left: 0;
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  border-radius: 99px;
+  background: #fff;
+  box-shadow:
+    0 0 0 0.5px #1f201c14,
+    0 1px 3px #1f201c14;
+  transform: translateX(var(--active-tab-left));
+  transition:
+    transform 220ms var(--ease-out),
+    width 220ms var(--ease-out);
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+.tab[data-active] {
+  color: var(--ink);
+}
+.count {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.tabPanel {
+  outline: none;
+}
+.tabPanel[hidden] {
+  display: none;
+}
+
+.section {
+  margin-top: 30px;
+}
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.heading {
+  font-size: 23px;
+  line-height: 1.2;
+}
+.headingDetail {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.facts {
+  margin-top: 20px;
+}
+.fact {
+  padding: 13px 0;
+}
+.fact:first-child {
+  padding-top: 4px;
+}
+.fact:last-child {
+  padding-bottom: 4px;
+}
+.label {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-bottom: 2px;
+}
+.value {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.source {
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.sourceLink {
+  display: inline;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: #1f201c40;
+  cursor: pointer;
+}
+.facts[data-indented] {
+  margin: 0 0 8px 54px;
+}
+.facts[data-indented] .fact:first-child {
+  padding-top: 0;
+}
+.missingList {
+  margin-top: 20px;
+}
+.missingItem {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  font-size: 15px;
+}
+.missingItem::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border: 1.25px dashed #9a9c91;
+  border-radius: 50%;
+}
+.linkRow,
+.emptyRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.rows {
+  margin-top: 4px;
+}
+.group {
+  padding: 4px 0;
+}
+.rowText {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+.linkRow > svg {
+  flex: none;
+  color: var(--faint);
+  transition: transform 160ms var(--ease-out);
+}
+.linkRow:active {
+  opacity: 0.7;
+}
+.emptyRow {
+  color: var(--muted);
+  min-height: 48px;
+}
+.detail {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.strip {
+  margin: 0 calc(-1 * var(--side));
+}
+.stripContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  padding: 6px var(--side) 16px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--active);
+  }
+  .action:not([data-primary]):hover {
+    background: var(--active);
+  }
+  .tab:not([data-active]):hover {
+    color: var(--ink);
+  }
+  .linkRow:hover > svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 700px) {
+  /* Set on the edge of the screen: what is cut there visibly goes on. Only a short sheet that never scrolls floats (Options). */
+  .frame {
+    align-items: flex-end;
+    padding: 12px 0 0;
+  }
+  .sheet {
+    --compact: 58px;
+    --side: 20px;
+    width: 100%;
+    height: min(88dvh, 100%);
+    border-radius: 26px 26px 0 0;
+    transform-origin: 50% 100%;
+    transition: transform 320ms var(--ease-drawer);
+  }
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  /* The grip takes the first 14 px. */
+  .close {
+    top: 21px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+  }
+  .scrollbar {
+    margin-block: 58px 14px;
+  }
+  .content {
+    padding: 18px var(--side) calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+  .title {
+    font-size: 27px;
+  }
+  .title[data-large] {
+    font-size: 32px;
+  }
+  .header {
+    gap: 14px;
+  }
+  /* Small print, a size up and darker: read at arm's length, often outdoors. */
+  .subtitle {
+    font-size: 14px;
+  }
+  .label,
+  .headingDetail,
+  .detail {
+    font-size: 13.5px;
+  }
+  .source {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .tab {
+    height: 40px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    transform: none;
+    opacity: 0;
+  }
+  .tabIndicator {
+    transition: none !important;
+  }
+}

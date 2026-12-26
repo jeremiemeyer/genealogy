@@ -1,0 +1,231 @@
+/* A word, like the navigation next to it: no icon says "display and legend" by itself. */
+.trigger {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
+}
+.trigger:active {
+  transform: scale(0.96);
+  background: var(--active);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+@media (pointer: coarse) and (min-width: 701px) {
+  .trigger {
+    height: 50px;
+  }
+}
+@media (max-width: 700px) {
+  /* Same height as the rest of the row. Set here: against a rule of another file, the winner depends on the order of the bundle. */
+  .trigger {
+    height: 42px;
+    padding: 0 15px 2px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover {
+    background: var(--hollow);
+  }
+  .close:hover {
+    background: var(--active);
+  }
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #1f201c;
+  opacity: calc(0.3 * (1 - var(--drawer-swipe-progress, 0)));
+  transition: opacity 300ms var(--ease-drawer);
+}
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+.backdrop[data-swiping] {
+  transition-duration: 0ms;
+}
+.frame {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  /* The sheet floats: a thin margin all around, wider where the phone has a notch or a home bar. */
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px))
+    max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  /* The size of the screen, not of what it holds: it stays put when the content changes. */
+  width: 100%;
+  min-height: min(56dvh, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: var(--shadow-high);
+  outline: none;
+  pointer-events: auto;
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+  transition: transform 320ms var(--ease-drawer);
+}
+.sheet[data-swiping] {
+  transition-duration: 0ms;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sheet[data-starting-style],
+.sheet[data-ending-style] {
+  transform: translateY(calc(100% + 40px));
+}
+.sheet[data-ending-style] {
+  transition-duration: 240ms;
+}
+.grip {
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 4px;
+  background: #d6d4ca;
+}
+.header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 6px 22px;
+}
+.title {
+  margin: 0;
+  font: var(--display-weight) 25px/1.2 var(--serif);
+  font-variation-settings: var(--display);
+  letter-spacing: var(--display-tracking);
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hollow);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
+}
+.close:active {
+  transform: scale(0.94);
+  background: var(--active);
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 22px 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 10px 0;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.texts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.track {
+  flex: none;
+  display: inline-flex;
+  width: 50px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 99px;
+  background: #c9c7bb;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.track[data-checked] {
+  background: var(--ink);
+}
+.thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 2px #1f201c33;
+  transition: transform 160ms var(--ease-out);
+}
+.thumb[data-checked] {
+  transform: translateX(20px);
+}
+.section {
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.heading {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font: 500 13px/1.4 var(--sans);
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+
+/* In a window there is room: a card of a comfortable width, as tall as it needs. */
+@media (min-width: 701px) {
+  .sheet {
+    width: 480px;
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: opacity 200ms ease;
+  }
+  .sheet[data-starting-style],
+  .sheet[data-ending-style] {
+    transform: none;
+    opacity: 0;
+  }
+}

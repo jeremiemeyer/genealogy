@@ -1,0 +1,221 @@
+[
+  {
+    "id": "family",
+    "kind": "testimony",
+    "cite": {
+      "en": "Known in the family",
+      "fr": "Connu dans la famille"
+    }
+  },
+  {
+    "id": "memory-claire",
+    "kind": "testimony",
+    "cite": {
+      "en": "Memories of Claire, written down in 2026",
+      "fr": "Souvenirs de Claire, notés en 2026"
+    }
+  },
+  {
+    "id": "family-book",
+    "kind": "familyBook",
+    "cite": {
+      "en": "Family record book of Henri and Odette",
+      "fr": "Livret de famille d’Henri et Odette"
+    }
+  },
+  {
+    "id": "nantes-1898-birth-212",
+    "kind": "record",
+    "rereadBy": "blind second reading",
+    "cite": {
+      "en": "Birth record no. 212 of 1898, Nantes",
+      "fr": "Acte de naissance n° 212 de 1898, Nantes"
+    },
+    "title": {
+      "en": "Birth of Auguste Louis VALBRUNE, 11 March 1898",
+      "fr": "Naissance d’Auguste Louis VALBRUNE, 11 mars 1898"
+    },
+    "image": "../captures/nantes/births-1898-valbrune-view012.jpg",
+    "date": "1898-03-12",
+    "ref": {
+      "en": "Example archives · Nantes · births 1898 · view 12 · record no. 212",
+      "fr": "Archives d’exemple · Nantes · naissances 1898 · vue 12 · acte n° 212"
+    },
+    "note": {
+      "en": "Fictional record, made for the example.",
+      "fr": "Acte fictif, fabriqué pour l’exemple."
+    },
+    "url": "https://example.org/registers/nantes-births-1898/12",
+    "people": ["auguste-valbrune", "jules-valbrune", "josephine-brisemond"],
+    "highlights": [
+      {
+        "label": {
+          "en": "Margin: his marriage in 1927, which fixes his identity",
+          "fr": "Marge : son mariage en 1927, qui fixe son identité"
+        },
+        "read": "Marié à Nantes le 4 juin 1927 avec Marie Tallandeau",
+        "box": [0.04, 0.385, 0.19, 0.26]
+      },
+      {
+        "label": {
+          "en": "The father",
+          "fr": "Le père"
+        },
+        "read": "Jules Valbrune, âgé de trente ans, charpentier de marine, demeurant",
+        "box": [0.25, 0.2347, 0.735, 0.0613]
+      },
+      {
+        "label": {
+          "en": "The mother",
+          "fr": "La mère"
+        },
+        "read": "de lui déclarant et de Joséphine Brisemond, son épouse, âgée de vingt-quatre ans, couturière",
+        "box": [0.25, 0.3573, 0.735, 0.1227]
+      },
+      {
+        "label": {
+          "en": "The child",
+          "fr": "L’enfant"
+        },
+        "read": "et auquel il a donné les prénoms de Auguste Louis.",
+        "box": [0.25, 0.48, 0.735, 0.0613]
+      }
+    ]
+  },
+  {
+    "id": "nantes-1927-marriage-431",
+    "kind": "record",
+    "rereadBy": "blind second reading",
+    "cite": {
+      "en": "Marriage record no. 431 of 1927, Nantes",
+      "fr": "Acte de mariage n° 431 de 1927, Nantes"
+    },
+    "title": {
+      "en": "Marriage of Auguste VALBRUNE and Marie TALLANDEAU, 4 June 1927",
+      "fr": "Mariage d’Auguste VALBRUNE et Marie TALLANDEAU, 4 juin 1927"
+    },
+    "image": "../captures/nantes/marriages-1927-valbrune-tallandeau-view088.jpg",
+    "date": "1927-06-04",
+    "ref": {
+      "en": "Example archives · Nantes · marriages 1927 · view 88 · record no. 431",
+      "fr": "Archives d’exemple · Nantes · mariages 1927 · vue 88 · acte n° 431"
+    },
+    "note": {
+      "en": "Fictional record. A marriage record is the richest: it names the four parents.",
+      "fr": "Acte fictif. L’acte de mariage est le plus riche : il nomme les quatre parents."
+    },
+    "url": "https://example.org/registers/nantes-marriages-1927/88",
+    "people": [
+      "auguste-valbrune",
+      "marie-tallandeau",
+      "jules-valbrune",
+      "josephine-brisemond",
+      "felix-tallandeau",
+      "rose-aubiniere"
+    ],
+    "highlights": [
+      {
+        "label": {
+          "en": "The groom, with his exact date of birth",
+          "fr": "L’époux, avec sa date de naissance exacte"
+        },
+        "read": "Auguste Louis Valbrune, mécanicien, né à Nantes le onze mars mil huit cent quatre-vingt-dix-huit, fils majeur de Jules Valbrune,",
+        "box": [0.25, 0.1733, 0.735, 0.1227]
+      },
+      {
+        "label": {
+          "en": "The bride",
+          "fr": "L’épouse"
+        },
+        "read": "et Marie Renée Tallandeau, repasseuse, née à Angers le deux octobre",
+        "box": [0.25, 0.3573, 0.735, 0.0613]
+      },
+      {
+        "label": {
+          "en": "Her parents",
+          "fr": "Ses parents"
+        },
+        "read": "mil neuf cent deux, fille majeure de Félix Tallandeau, décédé, et de Rose Aubinière, sans profession, d’autre part.",
+        "box": [0.25, 0.4187, 0.735, 0.1227]
+      }
+    ]
+  },
+  {
+    "id": "angers-1896-marriage-97",
+    "kind": "record",
+    "rereadBy": "blind second reading",
+    "cite": {
+      "en": "Marriage record no. 97 of 1896, Angers",
+      "fr": "Acte de mariage n° 97 de 1896, Angers"
+    },
+    "title": {
+      "en": "Marriage of Jules VALBRUNE and Joséphine BRISEMOND, 25 April 1896",
+      "fr": "Mariage de Jules VALBRUNE et Joséphine BRISEMOND, 25 avril 1896"
+    },
+    "image": "../captures/angers/marriages-1896-valbrune-brisemond-view140.jpg",
+    "date": "1896-04-25",
+    "ref": {
+      "en": "Example archives · Angers · marriages 1896 · view 140 · record no. 97",
+      "fr": "Archives d’exemple · Angers · mariages 1896 · vue 140 · acte n° 97"
+    },
+    "note": {
+      "en": "Fictional record, made for the example.",
+      "fr": "Acte fictif, fabriqué pour l’exemple."
+    },
+    "url": "https://example.org/registers/angers-marriages-1896/140",
+    "people": ["jules-valbrune", "josephine-brisemond", "pierre-valbrune", "anne-corvelle"],
+    "highlights": [
+      {
+        "label": {
+          "en": "The groom and his parents",
+          "fr": "L’époux et ses parents"
+        },
+        "read": "Jules Pierre Valbrune, charpentier, né à Angers le trois août mil huit cent soixante-huit, fils majeur de Pierre Valbrune, batelier, et de Anne Corvelle, blanchisseuse, présents et consentants, d’une part,",
+        "box": [0.25, 0.1733, 0.735, 0.184]
+      },
+      {
+        "label": {
+          "en": "The bride, a foundling: this branch stops here",
+          "fr": "L’épouse, enfant trouvée : cette branche s’arrête ici"
+        },
+        "read": "et Joséphine Brisemond, couturière, née à Angers le neuf mai mil huit cent soixante-treize, fille majeure de père et mère inconnus, d’autre part.",
+        "box": [0.25, 0.3573, 0.735, 0.1227]
+      }
+    ]
+  },
+  {
+    "id": "nantes-1931-census",
+    "kind": "census",
+    "cite": {
+      "en": "Census of Nantes, 1931",
+      "fr": "Recensement de Nantes, 1931"
+    }
+  },
+  {
+    "id": "online-tree-loire",
+    "kind": "onlineTree",
+    "trust": "medium",
+    "cite": {
+      "en": "Online tree “loire-families”",
+      "fr": "Arbre en ligne « loire-families »"
+    },
+    "url": "https://example.org/registers/online-tree",
+    "read": "Paul OSTERVAL, né en 1930 à Tours, marié en 1956 avec Jeanne",
+    "consulted": "2026-12-26",
+    "about": {
+      "en": "Precise dates and places, no record cited.",
+      "fr": "Dates et lieux précis, aucun acte cité."
+    }
+  },
+  {
+    "id": "article-shipyards",
+    "kind": "article",
+    "cite": {
+      "en": "“The shipyards of Nantes”, example article",
+      "fr": "« Les chantiers navals de Nantes », article d’exemple"
+    },
+    "url": "https://example.org/registers/shipyards",
+    "read": "Les chantiers employaient alors des milliers d’ouvriers.",
+    "consulted": "2026-12-26"
+  }
+]

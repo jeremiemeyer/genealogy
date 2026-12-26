@@ -1,0 +1,46 @@
+.header {
+  position: fixed;
+  inset: var(--top) var(--right) auto var(--left);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+.start {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.title {
+  height: 46px;
+  padding: 0 20px;
+  font: italic 440 23px/1 var(--serif);
+  font-variation-settings: var(--display);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+/* Centered on the capitals: the typeface keeps more room below them than above. */
+.family {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+.views {
+  position: fixed;
+  inset: 0;
+}
+@media (max-width: 700px) {
+  .header,
+  .start {
+    gap: 6px;
+  }
+  .title {
+    height: 42px;
+    font-size: 18px;
+    padding: 0 13px;
+  }
+}

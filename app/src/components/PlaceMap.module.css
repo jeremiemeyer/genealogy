@@ -1,0 +1,208 @@
+.map {
+  position: absolute !important;
+  inset: 0;
+  background: var(--background);
+  font: inherit !important;
+}
+.map[hidden] {
+  display: none;
+}
+.map canvas {
+  outline: none;
+}
+.map :global(.maplibregl-ctrl-bottom-left) {
+  left: 0;
+  right: 0;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+}
+.map :global(.maplibregl-ctrl-attrib) {
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: transparent;
+  font: 11.5px/1.5 var(--sans);
+  color: var(--faint);
+  pointer-events: auto;
+}
+.map :global(.maplibregl-ctrl-attrib a) {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.pin {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+.point {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+/* The disc is drawn behind the count, so the button keeps a comfortable target. */
+.point::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 50%;
+  background: #3f4a47;
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 2px 8px #1f201c33;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease;
+}
+.point[data-mentioned]::before {
+  inset: 16px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 2px #3f4a47,
+    0 2px 6px #1f201c22;
+}
+.point[data-group]::before {
+  inset: 5px;
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px #3f4a4766,
+    0 2px 8px #1f201c33;
+}
+.point[aria-pressed="true"]::before {
+  background: #8b5e3c;
+  transform: scale(1.08);
+}
+.point[data-mentioned][aria-pressed="true"]::before {
+  background: var(--card);
+  box-shadow:
+    0 0 0 2px #8b5e3c,
+    0 2px 6px #1f201c22;
+}
+.point:active::before {
+  transform: scale(0.94);
+}
+.label {
+  position: absolute;
+  width: max-content;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  color: var(--ink);
+  font: 500 13px/22px var(--sans);
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px var(--background),
+    0 0 2px var(--background),
+    0 0 4px var(--background),
+    0 0 6px var(--background);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.label[data-side="right"] {
+  left: 16px;
+  top: 0;
+  transform: translateY(-50%);
+}
+.label[data-side="left"] {
+  right: 16px;
+  top: 0;
+  transform: translateY(-50%);
+}
+.label[data-side="bottom"] {
+  top: 16px;
+  left: 0;
+  transform: translateX(-50%);
+}
+.label[data-side="top"] {
+  bottom: 16px;
+  left: 0;
+  transform: translateX(-50%);
+}
+.label[data-waiting] {
+  visibility: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-shadow: none;
+}
+.point:focus-visible + .label[data-waiting] {
+  visibility: visible;
+}
+.label[data-selected] {
+  color: #7a4f2f;
+}
+.more {
+  margin-left: 5px;
+  color: var(--muted);
+  font: 500 12px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .point:hover::before {
+    transform: scale(1.08);
+  }
+  .pin:hover .label[data-waiting] {
+    visibility: visible;
+  }
+  .label:not([data-selected]):hover {
+    background: var(--card);
+    text-shadow: none;
+  }
+}
+@media (pointer: coarse) {
+  .label {
+    height: 30px;
+    line-height: 30px;
+  }
+}
+.notice {
+  position: absolute;
+  z-index: 4;
+  top: calc(84px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transform: translateX(-50%);
+  font-size: 13.5px;
+}
+@media (max-width: 700px) {
+  .map :global(.maplibregl-ctrl-bottom-left) {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.pill {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #3f4a47;
+  color: #fff;
+  font: 600 9.5px/1 var(--sans);
+  font-style: normal;
+}
+.pill[data-mentioned] {
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  box-shadow: 0 0 0 1.5px #3f4a47;
+}

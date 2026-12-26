@@ -1,0 +1,31 @@
+.status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+/* As tall as the first line of the text beside it, with the point in its middle. */
+.pointLine {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 1lh;
+}
+.point {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--record);
+}
+.point[data-link="familyBook"] {
+  background: var(--family-book);
+}
+.point[data-link="onlineTree"] {
+  background: #fff;
+  border: 1.5px dashed var(--online-tree);
+}
+.point[data-link="stated"] {
+  background: #fff;
+  border: 1.5px solid #8a8c82;
+}

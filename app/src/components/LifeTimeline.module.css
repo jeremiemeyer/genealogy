@@ -1,0 +1,124 @@
+.timeline {
+  position: relative;
+  margin-top: 16px;
+}
+/* The rail runs from the first dot to the last, through their centers: 9px dots, 1px rail. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--line);
+}
+.event {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 0 22px 24px;
+}
+.event:last-child {
+  padding-bottom: 4px;
+}
+.event::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #a9aa9f;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--card);
+}
+/* Nothing below the last dot. */
+.event:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: 0;
+  width: 9px;
+  background: var(--card);
+}
+.body {
+  flex: 1;
+  min-width: 0;
+}
+p.date,
+p.label,
+p.text,
+h4.title {
+  margin-bottom: 0;
+}
+.date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.title {
+  margin: 3px 0 0;
+  font: 600 15px/1.4 var(--sans);
+  letter-spacing: -0.005em;
+  overflow-wrap: anywhere;
+}
+.label {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.text {
+  margin: 4px 0 0;
+  color: var(--soft);
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.label + .text {
+  margin-top: 1px;
+}
+.sources {
+  padding: 0;
+  list-style: none;
+}
+.sources {
+  margin-top: 7px;
+}
+.source {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.source svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 3px;
+  color: var(--faint);
+}
+.media {
+  flex: none;
+  width: 64px;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+@media (max-width: 700px) {
+  .date,
+  .label,
+  .source {
+    font-size: 13.5px;
+  }
+  .text {
+    font-size: 15px;
+  }
+}

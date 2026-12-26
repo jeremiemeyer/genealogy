@@ -1,0 +1,39 @@
+.surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.surface[data-over] {
+  cursor: pointer;
+}
+.surface[data-dragging] {
+  cursor: grabbing;
+}
+.surface[data-zoom="in"] {
+  cursor: zoom-in;
+}
+.surface[data-zoom="out"] {
+  cursor: zoom-out;
+}
+.drawing {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* One page shows while the other is being written (see Controller). Not `visibility`: the browser would then keep the work for later. */
+.text {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}

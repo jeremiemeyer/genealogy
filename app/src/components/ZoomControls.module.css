@@ -1,0 +1,44 @@
+.controls {
+  position: absolute;
+  right: var(--right);
+  bottom: var(--bottom);
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+}
+.level {
+  min-width: 46px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.above {
+  position: absolute;
+  right: var(--right);
+  bottom: calc(var(--bottom) + 58px);
+  z-index: 5;
+  display: flex;
+}
+@media (max-width: 700px) {
+  /* One line at the bottom, for the navigation alone. The rest goes up, next to the search; two fingers do what − and + did. */
+  .controls {
+    top: var(--top);
+    right: calc(var(--right) + 48px);
+    bottom: auto;
+    gap: 6px;
+  }
+  .controls > * {
+    height: 42px;
+  }
+  .controls > .group {
+    display: none;
+  }
+  .above {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  .level {
+    display: none;
+  }
+}

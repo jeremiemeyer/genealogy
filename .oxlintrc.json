@@ -1,0 +1,129 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "jsx-a11y"],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/aria-props": "error",
+    "jsx-a11y/aria-proptypes": "error",
+    "jsx-a11y/aria-unsupported-elements": "error",
+    "jsx-a11y/role-has-required-aria-props": "error",
+    "jsx-a11y/role-supports-aria-props": "error",
+    "no-nested-ternary": "error",
+    "curly": "error",
+    "eqeqeq": [
+      "error",
+      "always",
+      {
+        "null": "ignore"
+      }
+    ],
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "no-else-return": "error",
+    "react/no-array-index-key": "error",
+    "react/jsx-no-useless-fragment": [
+      "error",
+      {
+        "allowExpressions": true
+      }
+    ],
+    "react/self-closing-comp": "error",
+    "react/button-has-type": "error",
+    "react/jsx-curly-brace-presence": "error",
+    "import/no-duplicates": "error",
+    "typescript/consistent-type-imports": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/aria-role": [
+      "error",
+      {
+        "ignoreNonDOM": true
+      }
+    ],
+    "jsx-a11y/control-has-associated-label": [
+      "error",
+      {
+        "ignoreElements": ["td", "th", "tr"]
+      }
+    ],
+    "typescript/no-floating-promises": "error",
+    "typescript/no-base-to-string": "off",
+    "typescript/restrict-template-expressions": "off",
+    "typescript/unbound-method": "off",
+    "typescript/no-meaningless-void-operator": "off",
+    "typescript/require-array-sort-compare": "off",
+    "react/function-component-definition": [
+      "error",
+      {
+        "namedComponents": "function-declaration",
+        "unnamedComponents": "arrow-function"
+      }
+    ],
+    "import/no-default-export": "error",
+    "typescript/no-restricted-types": [
+      "error",
+      {
+        "types": {
+          "React.FC": {
+            "message": "Type the props on the function instead (AGENTS.md, Code style)."
+          },
+          "FC": {
+            "message": "Type the props on the function instead (AGENTS.md, Code style)."
+          },
+          "React.FunctionComponent": {
+            "message": "Type the props on the function instead (AGENTS.md, Code style)."
+          }
+        }
+      }
+    ],
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "no-unused-vars": [
+      "error",
+      {
+        "ignoreRestSiblings": true
+      }
+    ]
+  },
+  "ignorePatterns": ["**/dist/**", "**/.vercel/**", "tree"],
+  "overrides": [
+    {
+      "files": ["tools/**", "**/online.mjs"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
+      "files": ["**/*.config.*", "app/middleware.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["app/src/components/{Canvas,FanChart,PlaceMap,Viewer}.tsx", "app/src/views/DocumentViewer.tsx"],
+      "rules": {
+        "react/immutability": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off"
+      }
+    },
+    {
+      "files": ["app/src/views/**", "app/src/components/Canvas.tsx"],
+      "rules": {
+        "react/no-array-index-key": "off"
+      }
+    }
+  ]
+}
