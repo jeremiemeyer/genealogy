@@ -104,6 +104,22 @@ describe("a new tree", () => {
     expect(check(db, tmpdir())).toEqual([])
     expect(validate(compile(db))).toEqual([])
   })
+  test("what is optional can be left out", () => {
+    const db = start({
+      tree: { root: "me" },
+      people: [me, { id: "dad", firstName: "Dad", lastName: "FIRST", sex: "M" }],
+      sources: [{ id: "family", kind: "testimony", cite: "Family" }],
+      links: [{ child: "me", parent: "dad", bestSource: "known", note: "Known", sources: ["family"] }],
+      lives: [{ person: "dad", proven: [{ text: "A baker", sources: ["family"] }] }],
+      searches: [{ date: "2026-01-01", question: "Where?", where: "Here", result: "Nothing" }],
+      facts: [{ id: "f", type: "birth", date: "1950", people: [{ person: "dad" }], sources: [{ source: "family" }] }],
+    })
+    // The fact has no text: said plainly, without stopping there.
+    expect(check(db, tmpdir()).join("\n")).toContain("does not say 1950")
+    db.facts = []
+    expect(check(db, tmpdir())).toEqual([])
+    expect(validate(compile(withoutOnlineTrees(db)))).toEqual([])
+  })
   test("a text in one language shows in both, and a fact names itself", () => {
     const db = start({
       tree: { root: "me" },
@@ -130,7 +146,9 @@ describe("for the site online", () => {
   test("tasks, stories and ways to settle a doubt stay here", () => {
     const db = example()
     const text = JSON.stringify(compile(forOthers(db)))
-    for (const kept of ["military record", "bees", "Read his birth record in Angers"]) {
+    const toFind = db.people.flatMap(p => p.missing ?? []).map(m => m.en)
+    expect(toFind.length).toBeGreaterThan(0)
+    for (const kept of ["military record", "bees", "Read his birth record in Angers", ...toFind]) {
       expect(JSON.stringify(compile(db))).toContain(kept)
       expect(text).not.toContain(kept)
     }

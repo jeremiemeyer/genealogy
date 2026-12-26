@@ -7,7 +7,7 @@ if (!site) {
   console.error("Usage: node online.mjs https://your-site.vercel.app")
   process.exit(1)
 }
-const root = new URL(".vercel/output/static/", import.meta.url).pathname
+const root = `${import.meta.dirname}/.vercel/output/static/`
 const files = readdirSync(root, { recursive: true, withFileTypes: true })
   .filter(f => f.isFile())
   .map(f => `${f.parentPath}/${f.name}`.replace(/\/+/g, "/").slice(root.length))

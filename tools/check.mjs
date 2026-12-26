@@ -40,7 +40,7 @@ export function check(db, folder = DATABASE) {
       for (const { value } of f.people ?? []) {
         for (const l of ["en", "fr"]) {
           expect(
-            value[l].includes(y) && (!d || new RegExp(`(^|\\D)${Number(d)}(er|\\D)`).test(value[l])),
+            value?.[l]?.includes(y) && (!d || new RegExp(`(^|\\D)${Number(d)}(er|\\D)`).test(value[l])),
             `${where}: the ${l} text does not say ${f.date}`,
           )
         }

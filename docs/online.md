@@ -10,7 +10,7 @@
 
 ## What others see
 
-Someone who has the password sees the tree, the records, the sources, and what is in doubt. These stay on your computer: the tasks, how a doubt will be settled, the stories told in the family (facts of type `note` that rest only on a testimony), and what is not known about a life.
+Someone who has the password sees the tree, the records, the sources, and what is in doubt. These stay on your computer: the tasks, what is left to find about each person (`missing`), how a doubt will be settled, the stories told in the family (facts of type `note` that rest only on a testimony), and what is not known about a life.
 
 **Living people are shown like the others.** Put in `private.words` (`tree.json`) the names that must not appear: sources and notes that name them are removed, and the build stops if one is left somewhere. If the name is a person of the tree itself, the build stops too: decide whether they belong there.
 

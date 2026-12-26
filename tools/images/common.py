@@ -2,8 +2,10 @@
 import json, os, plistlib, subprocess
 
 ENGINE = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-asked = os.environ.get('TREE')
-TREE = os.path.realpath(asked or next((f for f in (os.path.join(ENGINE, 'tree'), os.path.join(ENGINE, 'example')) if os.path.exists(os.path.join(f, 'database/tree.json')))))
+own = os.path.join(ENGINE, 'tree')
+TREE = os.path.realpath(os.environ.get('TREE') or (own if os.path.lexists(own) else os.path.join(ENGINE, 'example')))
+if not os.path.exists(os.path.join(TREE, 'database/tree.json')):
+    raise SystemExit(f'No tree in {TREE}: database/tree.json is missing. If the folder moved, link it again.')
 
 def read(name):
     """A file of the database. Missing: an empty list."""

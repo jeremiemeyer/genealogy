@@ -115,9 +115,8 @@ export default async function middleware(request: Request) {
     return new Response("Closed", { status: 503, headers: CLOSED })
   }
 
-  if (await isSession(cookie(request), password))
   // Private: kept by this browser only, never by a shared cache.
-  {
+  if (await isSession(cookie(request), password)) {
     return next({
       headers: {
         ...(isPage(request) && { "Set-Cookie": await setCookie(password) }),

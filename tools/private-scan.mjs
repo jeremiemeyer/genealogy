@@ -23,7 +23,8 @@ const words = new Set([
   ...db.people.map(p => p.id),
   // Whole names too, for the last names too short to be looked for alone.
   ...[...db.people, ...db.siblings].map(p => `${p.firstName} ${p.lastName}`),
-  ...db.sources.map(s => s.id),
+  // An id with no digit, such as "family", is an ordinary word.
+  ...db.sources.map(s => s.id).filter(id => /\d/.test(id)),
   ...db.places.map(p => p.name),
   ...registers.map(r => r.split("/").at(-1)),
   ...(db.tree.private?.words ?? []),

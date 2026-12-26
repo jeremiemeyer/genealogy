@@ -99,7 +99,16 @@ export function load(folder = DATABASE, raw = false) {
   const { tree, searches, candidates, scoring, ...texts } = db
   const done = complete(texts)
   done.facts = done.facts.map(f => (f.label || !LABELS[f.type] ? f : { ...f, label: LABELS[f.type] }))
-  return { ...done, tree: { ancestorsNotSearched: [], ...tree }, searches, candidates, scoring }
+  const unseen = { secondRecord: false, identity: false, reread: false, conflict: false }
+  done.links = done.links.map(l => ({ ...l, observed: { ...unseen, ...l.observed } }))
+  done.lives = done.lives.map(l => ({ proven: [], times: [], unknown: [], ...l }))
+  return {
+    ...done,
+    tree: { ancestorsNotSearched: [], ...tree },
+    searches: searches.map(s => ({ ...s, people: s.people ?? [] })),
+    candidates,
+    scoring,
+  }
 }
 
 const both = build => ({ en: build("en"), fr: build("fr") })
@@ -236,6 +245,7 @@ export function forOthers(db) {
   return {
     ...db,
     tasks: [],
+    people: db.people.map(({ missing, ...p }) => p),
     // Others see what is in doubt and why, not how it will be settled.
     doubts: db.doubts.map(({ check, ...d }) => ({ ...d, says: supported(d.says) })),
     facts: supported(db.facts)
